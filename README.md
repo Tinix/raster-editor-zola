@@ -12,7 +12,7 @@ content/_index.md        home page (rendered with templates/index.html)
 templates/base.html      <head>, header, footer and scripts
 templates/index.html     home page sections
 templates/partials/      header, footer, analytics
-static/                  css, js, images, og.png (copied as is)
+static/                  css, js, images, og.png, CNAME (copied as is)
 .github/workflows/       build and deploy to GitHub Pages on push to main
 ```
 
