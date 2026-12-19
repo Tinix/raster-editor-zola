@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section id="top" style="max-width:1180px;margin:0 auto;padding:80px 24px 64px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px">
+<img src="assets/raster-logo-hex.png" alt="Raster logo: a violet hexagon with an R inside" style="width:120px;height:136px">
+<h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:clamp(52px,9vw,80px);line-height:1;letter-spacing:-2px">Raster</h1>
+<p style="margin:0;font-size:24px;color:var(--muted);max-width:640px">A blazing-fast, Lua-extensible text editor built in Rust.</p>
+<p style="margin:0;display:inline-block;border:1px solid var(--line3);border-radius:999px;padding:4px 14px;font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--accent-text)">v0.1 · early development</p>
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:8px">
+<a href="#install" style="text-decoration:none;background:#7c3aed;color:#ffffff;font-weight:600;padding:13px 26px;border-radius:10px">Install</a>
+<a href="https://github.com/Tinix/raster" style="text-decoration:none;color:var(--text);font-weight:600;padding:12px 26px;border-radius:10px;border:1px solid var(--line2)">View on GitHub</a>
+</div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:15px;color:var(--faint);margin-top:6px">$ ras main.rs</div>
+<img src="assets/raster-code.png" alt="Raster in Normal mode editing an Elixir file, with buffer tabs and a status bar" style="width:100%;max-width:864px;height:auto;margin-top:36px;border-radius:14px;border:1px solid var(--line)">
+</section>
+
+<section id="screens" style="max-width:1180px;margin:0 auto;padding:64px 24px">
+<h2 style="margin:0 0 14px;font-family:'Space Grotesk',sans-serif;font-size:40px;line-height:1.15;text-align:center">Press Space, see your keys</h2>
+<p style="margin:0 auto 40px;color:var(--muted);max-width:640px;text-align:center">Raster opens on a start screen with the commands you need first. Press the leader key and a menu lists every binding under it, so you never have to memorize a config.</p>
+<div style="display:flex;flex-wrap:wrap;gap:24px;justify-content:center">
+<figure style="flex:1 1 440px;max-width:560px;min-width:0;margin:0">
+<img src="assets/raster-start.png" alt="Raster start screen with the logo, a short command menu and the status bar" style="width:100%;height:auto;border-radius:14px;border:1px solid var(--line)">
+<figcaption style="margin-top:12px;font-size:15px;color:var(--faint)">The start screen: open a file, command palette, switch keyboard layout.</figcaption>
+</figure>
+<figure style="flex:1 1 440px;max-width:560px;min-width:0;margin:0">
+<img src="assets/raster-leader.png" alt="Raster with the leader menu open at the bottom, listing buffer, file, quit, palette and toggle groups" style="width:100%;height:auto;border-radius:14px;border:1px solid var(--line)">
+<figcaption style="margin-top:12px;font-size:15px;color:var(--faint)">The leader menu: groups for buffers, files and toggles, plus save-all and quit.</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="features" style="max-width:1180px;margin:0 auto;padding:64px 24px;display:flex;flex-wrap:wrap;gap:24px">
+<div style="flex:1 1 300px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px">
+<h2 style="margin:0 0 12px;font-family:'Space Grotesk',sans-serif;font-size:28px;color:var(--accent-text)">Fast</h2>
+<ul style="margin:0;padding-left:20px;color:var(--muted);display:flex;flex-direction:column;gap:8px">
+<li>Written in Rust from the ground up</li>
+<li>No runtime, no garbage collector</li>
+<li>Rope-based buffers, built for big files</li>
+</ul>
+</div>
+<div style="flex:1 1 300px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px">
+<h2 style="margin:0 0 12px;font-family:'Space Grotesk',sans-serif;font-size:28px;color:var(--accent-text)">Extensible</h2>
+<ul style="margin:0;padding-left:20px;color:var(--muted);display:flex;flex-direction:column;gap:8px">
+<li>Configure everything in <code style="font-family:'JetBrains Mono',monospace">init.lua</code></li>
+<li>One global <code style="font-family:'JetBrains Mono',monospace">raster</code> API, like nvim's</li>
+<li>Plugins in Lua with <strong>flow</strong> (in progress)</li>
+</ul>
+</div>
+<div style="flex:1 1 300px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px">
+<h2 style="margin:0 0 12px;font-family:'Space Grotesk',sans-serif;font-size:28px;color:var(--accent-text)">Familiar</h2>
+<ul style="margin:0;padding-left:20px;color:var(--muted);display:flex;flex-direction:column;gap:8px">
+<li>Neovim-style modes and motions</li>
+<li>Emacs-style command palette on <code style="font-family:'JetBrains Mono',monospace">M-x</code></li>
+<li>Dvorak-friendly, with a layout switch</li>
+<li>Buffer tabs and a colored status bar</li>
+</ul>
+</div>
+</section>
+
+<section id="config" style="max-width:1180px;margin:0 auto;padding:64px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:48px">
+<div style="flex:1 1 360px;min-width:0">
+<h2 style="margin:0 0 14px;font-family:'Space Grotesk',sans-serif;font-size:40px;line-height:1.15">Configure in Lua</h2>
+<p style="margin:0 0 14px;color:var(--muted)">Raster runs <code style="font-family:'JetBrains Mono',monospace">~/.config/raster/init.lua</code> at startup, on LuaJIT. If you have written a Neovim config, you already know how this works.</p>
+<p style="margin:0;color:var(--muted)">Start with <code style="font-family:'JetBrains Mono',monospace">ras --clean</code> to skip your config, or <code style="font-family:'JetBrains Mono',monospace">ras -u file.lua</code> to use another one.</p>
+</div>
+<pre style="flex:1 1 480px;min-width:0;margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;font-family:'JetBrains Mono',monospace;font-size:15px;line-height:1.7;overflow-x:auto;color:var(--text)"><span style="color:var(--faint)">-- ~/.config/raster/init.lua</span>
+raster.g.mapleader = <span style="color:var(--s-str)">" "</span>
+raster.opt.number = <span style="color:var(--s-num)">true</span>
+raster.opt.tabstop = <span style="color:var(--s-num)">2</span>
+
+raster.keymap.set(<span style="color:var(--s-str)">"n"</span>, <span style="color:var(--s-str)">"&lt;leader&gt;w"</span>, <span style="color:var(--s-str)">":w&lt;CR&gt;"</span>,
+  { desc = <span style="color:var(--s-str)">"Save file"</span> })
+raster.keymap.set(<span style="color:var(--s-str)">"i"</span>, <span style="color:var(--s-str)">"jk"</span>, <span style="color:var(--s-str)">"&lt;Esc&gt;"</span>)
+raster.keymap.set(<span style="color:var(--s-str)">"n"</span>, <span style="color:var(--s-str)">"&lt;leader&gt;?"</span>, <span style="color:var(--s-kw)">function</span>()
+  raster.notify(<span style="color:var(--s-str)">"hi"</span>)
+<span style="color:var(--s-kw)">end</span>)</pre>
+</section>
+
+<section id="plugins" style="max-width:1180px;margin:0 auto;padding:64px 24px;display:flex;flex-wrap:wrap-reverse;align-items:center;gap:48px">
+<pre style="flex:1 1 480px;min-width:0;margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;font-family:'JetBrains Mono',monospace;font-size:15px;line-height:1.7;overflow-x:auto;color:var(--text)"><span style="color:var(--faint)">-- planned API sketch</span>
+require(<span style="color:var(--s-str)">"flow"</span>).setup({
+  { <span style="color:var(--s-str)">"user/plugin-name"</span> },
+  { <span style="color:var(--s-str)">"user/another"</span>, event = <span style="color:var(--s-str)">"BufRead"</span> },
+})</pre>
+<div style="flex:1 1 360px;min-width:0">
+<p style="margin:0 0 12px;display:inline-block;border:1px solid var(--line3);border-radius:999px;padding:2px 12px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--warn)">in progress</p>
+<h2 style="margin:0 0 14px;font-family:'Space Grotesk',sans-serif;font-size:40px;line-height:1.15">Plugins with flow</h2>
+<p style="margin:0;color:var(--muted)">flow is Raster's built-in plugin manager, written for Raster instead of borrowed from another editor. Point it at a git repo and let it handle the rest.</p>
+</div>
+</section>
+
+<section id="themes" style="max-width:1180px;margin:0 auto;padding:64px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:48px">
+<div style="flex:1 1 360px;min-width:0">
+<p style="margin:0 0 12px;display:inline-block;border:1px solid var(--line3);border-radius:999px;padding:2px 12px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--warn)">in progress</p>
+<h2 style="margin:0 0 14px;font-family:'Space Grotesk',sans-serif;font-size:40px;line-height:1.15">Make it yours</h2>
+<p style="margin:0;color:var(--muted)">Themes will be plain Lua tables: change a color, save, switch. The first one is <strong>raster-violet</strong>, the palette you see in the screenshots.</p>
+</div>
+<div style="flex:1 1 480px;min-width:0;display:flex;flex-wrap:wrap;gap:14px">
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--faint)"><div style="width:64px;height:64px;border-radius:12px;background:#15131d;border:1px solid var(--line2)"></div>bg</div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--faint)"><div style="width:64px;height:64px;border-radius:12px;background:#a78bfa"></div>accent</div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--faint)"><div style="width:64px;height:64px;border-radius:12px;background:#c4a7ff"></div>keyword</div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--faint)"><div style="width:64px;height:64px;border-radius:12px;background:#7cc4ff"></div>func</div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--faint)"><div style="width:64px;height:64px;border-radius:12px;background:#a6e3a1"></div>string</div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--faint)"><div style="width:64px;height:64px;border-radius:12px;background:#f9b27c"></div>number</div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--faint)"><div style="width:64px;height:64px;border-radius:12px;background:#f5d77e"></div>type</div>
+</div>
+</section>
+
+<section id="status" style="max-width:1180px;margin:0 auto;padding:64px 24px;display:flex;flex-wrap:wrap;gap:24px">
+<div style="flex:1 1 400px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px">
+<h2 style="margin:0 0 14px;font-family:'Space Grotesk',sans-serif;font-size:28px;color:var(--good)">Working today</h2>
+<ul style="margin:0;padding-left:20px;color:var(--muted);display:flex;flex-direction:column;gap:8px">
+<li>Normal, Insert and Command modes</li>
+<li>Operators, motions and counts, undo and redo</li>
+<li><code style="font-family:'JetBrains Mono',monospace">init.lua</code> with the <code style="font-family:'JetBrains Mono',monospace">raster.opt</code> and <code style="font-family:'JetBrains Mono',monospace">raster.keymap</code> API</li>
+<li>Syntax highlighting, buffer tabs and a status bar</li>
+<li>Leader menu, command palette and a Dvorak layout switch</li>
+</ul>
+</div>
+<div style="flex:1 1 400px;min-width:0;background:var(--bg);border:1px dashed var(--line3);border-radius:14px;padding:30px">
+<h2 style="margin:0 0 14px;font-family:'Space Grotesk',sans-serif;font-size:28px;color:var(--accent-text)">Coming next</h2>
+<ul style="margin:0;padding-left:20px;color:var(--muted);display:flex;flex-direction:column;gap:8px">
+<li>Lua themes, starting with raster-violet</li>
+<li>Splits</li>
+<li>File and text pickers with fzf and ripgrep</li>
+<li>A floating terminal</li>
+<li>flow, the plugin manager</li>
+</ul>
+</div>
+</section>
+
+<section id="install" style="max-width:1180px;margin:0 auto;padding:72px 24px 96px">
+<div style="background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:48px 32px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px">
+<h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:40px;line-height:1.15">Build from source</h2>
+<p style="margin:0;color:var(--muted);max-width:640px">Raster is early software and has no binary releases yet. You need Rust 1.88 or newer. The binary is called <code style="font-family:'JetBrains Mono',monospace">ras</code>. The source code is free under the MIT License: use it, copy it, modify it, share it.</p>
+<pre style="margin:0;max-width:100%;overflow-x:auto;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:18px 24px;font-family:'JetBrains Mono',monospace;font-size:16px;text-align:left;color:var(--text)"><span style="color:var(--prompt)">$</span> git clone https://github.com/Tinix/raster
+<span style="color:var(--prompt)">$</span> cd raster
+<span style="color:var(--prompt)">$</span> cargo run --release -- path/to/file</pre>
+</div>
+</section>
+{% endblock content %}
