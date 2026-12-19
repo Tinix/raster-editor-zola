@@ -1,4 +1,4 @@
-base_url = "https://tinix.github.io/raster-editor-zola"
+base_url = "https://raster-editor.org"
 title = "Raster - a fast, Lua-extensible text editor built in Rust"
 description = "Raster is a modal text editor written in Rust, configured in Lua. Neovim-style modes, an Emacs-style command palette, and a binary called ras."
 default_language = "en"
